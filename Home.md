@@ -6,7 +6,7 @@ To brand Chromium today, there are thousands of source and build configuration c
 
 ## Building Rebel
 
-Building Rebel works much the same as building upstream Chromium, as outlined in the [docs](https://github.com/RebelBrowser/rebel/blob/-/docs/README.md).
+Building Rebel works much the same as building upstream Chromium, as outlined in [//docs](https://github.com/RebelBrowser/rebel/blob/-/docs/README.md).
 
 Rebel, however, has an extra build dependency upon [Node.js](https://nodejs.org/en/download/). Rebel's New Tab Page is a [React](https://reactjs.org/) application. The repository for the New Tab Page is synced as a third-party dependency and built as a `gclient` hook, which requires `Node.js`.
 
@@ -21,7 +21,13 @@ git clone https://github.com/RebelBrowser/depot_tools
 fetch rebel
 ```
 
-The invocation to `fetch` will take some time to complete, as it also syncs third-party dependencies. Once complete, Rebel may be compiled exactly as upstream Chromium with `autoninja`.
+The invocation to `fetch` will take some time to complete, as it also syncs third-party dependencies. Once complete, Rebel may be compiled similar to upstream Chromium with `autoninja`. A platform-agnostic `rebel` target has been added to build the `chrome` target and Rebel tests.
+
+```bash
+cd src
+gn args out/Default # See your platform's build instructions in //docs for applicable build arguments.
+autoninja -C out/Default rebel
+```
 
 ## Branding
 
