@@ -2,7 +2,7 @@ GRIT (Google Resource and Internationalization Tool) is Chromium's solution to d
 
 Resource strings are stored in `.grd(p)` files throughout the codebase. Further, localizations of each resource string are stored in `.xtb` files (one file per locale per `.grd` file). These strings are the source of most locations that need to be branded when creating a fork of Chromium.
 
-This document describes Rebel's automated process for branding resource strings and their localizations. The script which governs this process is located in [//rebel/branding/create_branded_grd.py](../../blob/-/rebel/branding/create_branded_grd.py).
+This document describes Rebel's automated process for branding resource strings and their localizations. The script which governs this process is located in [//rebel/branding/create_branded_grd.py](../blob/-/rebel/branding/create_branded_grd.py).
 
 ## Localization overview
 
@@ -39,7 +39,7 @@ The branding script performs the following operations on a provided upstream `.g
         1. Compute and store the translation ID of the newly modified resource string.
 
 1. Inject new `<part>` tags for any provided "extra" `.grdp` files to be included.
-    1. This optionally allows creating new resource strings without modifying upstream `.grd(p)` files. As an example, see [//rebel/chrome/app/generated_resources.grdp](../../blob/-/rebel/chrome/app/generated_resources.grdp), which is injected into [//chrome/app/generated_resources.grd](../../blob/-/chrome/app/generated_resources.grd).
+    1. This optionally allows creating new resource strings without modifying upstream `.grd(p)` files. As an example, see [//rebel/chrome/app/generated_resources.grdp](../blob/-/rebel/chrome/app/generated_resources.grdp), which is injected into [//chrome/app/generated_resources.grd](../blob/-/chrome/app/generated_resources.grd).
 
 1. Inject new `<file>` tags for any provided "extra" `.xtb` files to be included.
     1. Similarly, this allows creating localizations of new resource strings without modifying upstream files.
@@ -54,4 +54,4 @@ The branding script performs the following operations on a provided upstream `.g
     1. The translation ID of the unbranded resource string is replaced with the translation ID of the branded resource string.
     1. Write the branded `.xtb` to disk alongside the generated `.grd` file.
 
-The branding script is hooked into GN such that any time an upstream `.grd` or `.grdp` file is changed, the script is rerun to generate updated branded resource strings. The list of `.grd(p)` files that are branded is located in [//rebel/branding/BUILD.gn](../../blob/-/rebel/branding/BUILD.gn). Each `.grd` is listed in a separate GN target, and is added to the `deps` of the corresponding upstream target that processes the `.grd` file.
+The branding script is hooked into GN such that any time an upstream `.grd` or `.grdp` file is changed, the script is rerun to generate updated branded resource strings. The list of `.grd(p)` files that are branded is located in [//rebel/branding/BUILD.gn](../blob/-/rebel/branding/BUILD.gn). Each `.grd` is listed in a separate GN target, and is added to the `deps` of the corresponding upstream target that processes the `.grd` file.
