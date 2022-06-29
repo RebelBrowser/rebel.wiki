@@ -55,3 +55,118 @@ The branding script performs the following operations on a provided upstream `.g
     1. Write the branded `.xtb` to disk alongside the generated `.grd` file.
 
 The branding script is hooked into GN such that any time an upstream `.grd` or `.grdp` file is changed, the script is rerun to generate updated branded resource strings. The list of `.grd(p)` files that are branded is located in [//rebel/branding/BUILD.gn](../blob/-/rebel/branding/BUILD.gn). Each `.grd` is listed in a separate GN target, and is added to the `deps` of the corresponding upstream target that processes the `.grd` file.
+
+## Example
+
+Consider the following `example.grd`, `example-es.xtb`, and `example-fr.xtb` in Chromium's source tree:
+
+**Unbranded `example.grd`**:
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<grit>
+  <outputs>
+    <output filename="example_es.pak" type="data_package" lang="es" />
+    <output filename="example_fr.pak" type="data_package" lang="fr" />
+  </outputs>
+ 
+  <translations>
+    <file path="resources/example_es.xtb" lang="es" />
+    <file path="resources/example_fr.xtb" lang="fr" />
+  </translations>
+ 
+  <messages>
+    <message name="IDS_WELCOME_HEADER">
+      Welcome to Chromium
+    </message>
+    <message name="IDS_UNINSTALL_CHROME">
+      Uninstall Chromium
+    </message>
+    <message name="IDS_UNINSTALL_BUTTON_TEXT">
+      Uninstall
+    </message>
+  </messages>
+</grit>
+```
+
+**Unbranded `example-es.xtb`**:
+```xml
+<?xml version="1.0" ?>
+<!DOCTYPE translationbundle>
+<translationbundle lang="es">
+<translation id="5862307444128926510">Te damos la bienvenida a Chromium</translation>
+<translation id="6510925080656968729">Desinstalar Chromium</translation>
+<translation id="2485422356828889247">Desinstalar</translation>
+</translationbundle>
+```
+
+**Unbranded `example-fr.xtb`**:
+```xml
+<?xml version="1.0" ?>
+<!DOCTYPE translationbundle>
+<translationbundle lang="fr">
+<translation id="5862307444128926510">Bienvenue dans Chromium</translation>
+<translation id="6510925080656968729">Désinstaller Chromium</translation>
+<translation id="2485422356828889247">Désinstaller</translation>
+</translationbundle>
+```
+
+The script would then parse each of the resource strings and their localizations. The first two resource strings need branding, the third does not. The script would perform branding substitutions those two resource strings, and compute their new translation IDs. These values are:
+
+| Original ID | Original String | New ID | New String |
+| --- | --- | --- | --- |
+| 5862307444128926510 | Welcome to Chromium | 5720002036540078686 | Welcome to Rebel |
+| 6510925080656968729 | Uninstall Chromium | 689890193018272725 | Uninstall Rebel |
+
+It would then perform the same branding substitutions on the `.xtb` files.
+
+With these values, it would create new `.grd` and `.xtb` files with the following contents:
+
+**Branded `example.grd`**:
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<grit>
+  <outputs>
+    <output filename="example_es.pak" type="data_package" lang="es" />
+    <output filename="example_fr.pak" type="data_package" lang="fr" />
+  </outputs>
+ 
+  <translations>
+    <file path="/path/to/generated/resources/example_es.xtb" lang="es" />
+    <file path="/path/to/generated/resources/example_fr.xtb" lang="fr" />
+  </translations>
+ 
+  <messages>
+    <message name="IDS_WELCOME_HEADER">
+      Welcome to Rebel
+    </message>
+    <message name="IDS_UNINSTALL_CHROME">
+      Uninstall Rebel
+    </message>
+    <message name="IDS_UNINSTALL_BUTTON_TEXT">
+      Uninstall
+    </message>
+  </messages>
+</grit>
+```
+
+**Branded `example-es.xtb`**:
+```xml
+<?xml version="1.0" ?>
+<!DOCTYPE translationbundle>
+<translationbundle lang="es">
+<translation id="5720002036540078686">Te damos la bienvenida a Rebel</translation>
+<translation id="689890193018272725">Desinstalar Rebel</translation>
+<translation id="2485422356828889247">Desinstalar</translation>
+</translationbundle>
+```
+
+**Branded `example-fr.xtb`**:
+```xml
+<?xml version="1.0" ?>
+<!DOCTYPE translationbundle>
+<translationbundle lang="fr">
+<translation id="5720002036540078686">Bienvenue dans Rebel</translation>
+<translation id="689890193018272725">Désinstaller Rebel</translation>
+<translation id="2485422356828889247">Désinstaller</translation>
+</translationbundle>
+```
