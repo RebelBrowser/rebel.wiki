@@ -24,7 +24,7 @@ The important piece that matches translated strings to the resource string is th
 
 ## Branding process
 
-The branding script performs the following operations on a set of provided `.grd` and `.grdp` files:
+The branding script performs the following operations on a provided upstream `.grd` file:
 
 1. Parse the upstream Chromium `.grd` file. Iterate over every tag in the `.grd` file and perform branding as follows:
     1. If the tag is a `<part>` tag (i.e. references a `.grdp` file path), replace the path in the parsed `.grd` with the path of the to-be-generated branded `.grdp` file.
@@ -37,6 +37,19 @@ The branding script performs the following operations on a set of provided `.grd
         1. Replace a hard-coded list of instances of "Google" with the Rebel-branded company name.
             1. Note: We cannot wholesale replace "Google" because that would cover hundreds of instances like "Google Docs", which cannot be rebranded. The list of instances here that needs to be branded is rather small, so an allowlist is maintained in the script.
         1. Compute and store the translation ID of the newly modified resource string.
-1. Inject new `<part>` tags for any provided "extra" `.grdp` files to be included. This optionally allows creating new resource strings without modifying upstream `.grd(p)` files. As an example, see [//rebel/chrome/app/generated_resources.grdp](../../blob/-/rebel/chrome/app/generated_resources.grdp), which is injected into [//chrome/app/generated_resources.grd](../../blob/-/chrome/app/generated_resources.grd).
-1. Inject new `<file>` tags for any provided "extra" `.xtb` files to be included. Similarly, this allows creating localizations of new resource strings without modifying upstream files.
+
+1. Inject new `<part>` tags for any provided "extra" `.grdp` files to be included.
+    1. This optionally allows creating new resource strings without modifying upstream `.grd(p)` files. As an example, see [//rebel/chrome/app/generated_resources.grdp](../../blob/-/rebel/chrome/app/generated_resources.grdp), which is injected into [//chrome/app/generated_resources.grd](../../blob/-/chrome/app/generated_resources.grd).
+
+1. Inject new `<file>` tags for any provided "extra" `.xtb` files to be included.
+    1. Similarly, this allows creating localizations of new resource strings without modifying upstream files.
+
 1. Write the contents of the branded `.grd` file to disk. It will be written to a path under e.g. `//out/Default/gen/rebel`.
+
+1. For every `<part>` tag parsed above, perform the same parsing branding steps for each `<message>` tag in the `.grdp` file.
+    1. Append the computed pre- and post-branding translation IDs to the list created when parsing the `.grd` file.
+    1. Write the branded `.grdp` to disk alongside the generated `.grd` file.
+
+1. For every `<file>` tag parsed above, perform the same branding on each `<translation>` tag in the `.xtb` file.
+    1. The translation ID of the unbranded resource string is replaced with the translation ID of the branded resource string.
+    1. Write the branded `.xtb` to disk alongside the generated `.grd` file.
