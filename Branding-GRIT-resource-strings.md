@@ -2,7 +2,7 @@ GRIT (Google Resource and Internationalization Tool) is Chromium's solution to d
 
 Resource strings are stored in `.grd(p)` files throughout the codebase. Further, localizations of each resource string are stored in `.xtb` files (one file per locale per `.grd` file). These strings are the source of most locations that need to be branded when creating a fork of Chromium.
 
-This document describes Rebel's automated process for branding resource strings and their localizations.
+This document describes Rebel's automated process for branding resource strings and their localizations. The script which governs this process is located in [//rebel/branding/create_branded_grd.py](../../blob/-/rebel/branding/create_branded_grd.py).
 
 ## Localization overview
 
@@ -21,3 +21,22 @@ And the format of the localization of this string in an `.xtb` file is:
 ```
 
 The important piece that matches translated strings to the resource string is the translation ID (`7337881442233988129` above). This is essentially a hash of the resource string and some of the attribute values in the `<message>` tag. This means is that any change to the resource string invalidates the localization, because the hash of the resource string will of course change as well. Therefore, when branding a resource string, it is important to also generate new localizations and translation IDs that match the new hash.
+
+## Branding process
+
+The branding script performs the following operations on a set of provided `.grd` and `.grdp` files:
+
+1. Parse the upstream Chromium `.grd` file. Iterate over every tag in the `.grd` file and perform branding as follows:
+    1. If the tag is a `<part>` tag (i.e. references a `.grdp` file path), replace the path in the parsed `.grd` with the path of the to-be-generated branded `.grdp` file.
+    1. If the tag is a `<file>` tag (i.e. references an `.xtb` file path), replace the path in the parsed `.grd` with the path of the to-be-generated branded `.xtb` file.
+    1. If the tag is a `<message>` tag, perform branding on the text of the resource string:
+        1. Compute and store the translation ID of the unmodified resource string. 
+        1. Replace any instances of "Chromium", "Chrome", etc. with the Rebel-branded browser name.
+            1. Note: This selectively ignores instances like "Chrome Web Store", which should not be branded.
+        1. Replace any instances of "chrome://" with the Rebel-branded URL schema.
+        1. Replace a hard-coded list of instances of "Google" with the Rebel-branded company name.
+            1. Note: We cannot wholesale replace "Google" because that would cover hundreds of instances like "Google Docs", which cannot be rebranded. The list of instances here that needs to be branded is rather small, so an allowlist is maintained in the script.
+        1. Compute and store the translation ID of the newly modified resource string.
+1. Inject new `<part>` tags for any provided "extra" `.grdp` files to be included. This optionally allows creating new resource strings without modifying upstream `.grd(p)` files. As an example, see [//rebel/chrome/app/generated_resources.grdp](../../blob/-/rebel/chrome/app/generated_resources.grdp), which is injected into [//chrome/app/generated_resources.grd](../../blob/-/chrome/app/generated_resources.grd).
+1. Inject new `<file>` tags for any provided "extra" `.xtb` files to be included. Similarly, this allows creating localizations of new resource strings without modifying upstream files.
+1. Write the contents of the branded `.grd` file to disk. It will be written to a path under e.g. `//out/Default/gen/rebel`.
