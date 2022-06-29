@@ -31,4 +31,4 @@ autoninja -C out/Default rebel
 
 ## Branding
 
-Rebranding of the Rebel browser is performed through `GN` arguments, all of which are listed in the [rebel.gni](https://github.com/RebelBrowser/rebel/blob/-/rebel/rebel.gni) configuration file. These may be overridden via `args.gn` or any other valid `GN` argument method.
+Rebranding of the Rebel browser is performed through `GN` arguments, all of which are listed in the [//rebel/rebel.gni](https://github.com/RebelBrowser/rebel/blob/-/rebel/rebel.gni) configuration file. These may be overridden via `args.gn` or any other valid `GN` argument method.
