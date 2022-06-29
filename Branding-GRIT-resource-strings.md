@@ -14,7 +14,7 @@ For quick reference, the format of a resource string in a `.grd(p)` file is:
 </message>
 ```
 
-And the format of the localization of this string in an `.xtb` file (using the `es` locale as an example) is:
+And the format of the localization of this string in an `.xtb` file is:
 
 ```xml
 <translation id="7337881442233988129">Chromium</translation>
