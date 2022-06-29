@@ -53,3 +53,5 @@ The branding script performs the following operations on a provided upstream `.g
 1. For every `<file>` tag parsed above, perform the same branding on each `<translation>` tag in the `.xtb` file.
     1. The translation ID of the unbranded resource string is replaced with the translation ID of the branded resource string.
     1. Write the branded `.xtb` to disk alongside the generated `.grd` file.
+
+The branding script is hooked into GN such that any time an upstream `.grd` or `.grdp` file is changed, the script is rerun to generate updated branded resource strings. The list of `.grd(p)` files that are branded is located in [//rebel/branding/BUILD.gn](../../blob/-/rebel/branding/BUILD.gn). Each `.grd` is listed in a separate GN target, and is added to the `deps` of the corresponding upstream target that processes the `.grd` file.
