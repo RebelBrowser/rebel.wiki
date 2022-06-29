@@ -44,7 +44,7 @@ Rebranding of the Rebel browser is performed through GN arguments, all of which 
 | `rebel_new_tab_page_url` | The remote URL of your New Tab Page. |
 | `rebel_default_sites_url` | The remote URL containing the default set of New Tab Page tiles to display. |
 
-<sup>1</sup> These are analogous to the resources under [//chrome/app/theme/chromium](https://github.com/RebelBrowser/rebel/tree/HEAD/chrome/app/theme/chromium). This path must contain a `BRANDING` file with browser / company details (it is a TODO to generate this file instead). It must contain the same image assets as the existing [//rebel/branding/rebel](https://github.com/RebelBrowser/rebel/tree/HEAD/rebel/branding/rebel) directory (it is another TODO to generate these images based on a smaller set of golden images).
+<sup>1</sup> These are analogous to the resources under [//chrome/app/theme/chromium](https://github.com/RebelBrowser/rebel/tree/HEAD/chrome/app/theme/chromium). This path must contain a `BRANDING` file with browser / company details (it is a TODO to generate this file instead, see [#14](../../issues/14)). It must contain the same image assets as the existing [//rebel/branding/rebel](https://github.com/RebelBrowser/rebel/tree/HEAD/rebel/branding/rebel) directory (it is another TODO to generate these images, see [#15](../../issues/15)).
 
 The `rebel_browser_name_path_component` argument is also used to brand some Chromium paths on disk. Therefore, best practice is for this value to be all lowercase and contain no spaces (hyphens and underscores are fine).
 
