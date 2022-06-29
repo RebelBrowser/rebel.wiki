@@ -65,13 +65,13 @@ Consider the following `example.grd`, `example-es.xtb`, and `example-fr.xtb` in 
 <?xml version="1.0" encoding="utf-8"?>
 <grit>
   <outputs>
-    <output filename="example_es.pak" type="data_package" lang="es" />
-    <output filename="example_fr.pak" type="data_package" lang="fr" />
+    <output filename="example-es.pak" type="data_package" lang="es" />
+    <output filename="example-fr.pak" type="data_package" lang="fr" />
   </outputs>
  
   <translations>
-    <file path="resources/example_es.xtb" lang="es" />
-    <file path="resources/example_fr.xtb" lang="fr" />
+    <file path="resources/example-es.xtb" lang="es" />
+    <file path="resources/example-fr.xtb" lang="fr" />
   </translations>
  
   <messages>
@@ -114,8 +114,8 @@ The script would then parse each of the resource strings and their localizations
 
 | Original ID | Original String | New ID | New String |
 | --- | --- | --- | --- |
-| 5862307444128926510 | Welcome to Chromium | 5720002036540078686 | Welcome to Rebel |
-| 6510925080656968729 | Uninstall Chromium | 689890193018272725 | Uninstall Rebel |
+| 5862307444128926510 | Welcome to Chromium | 2672336032113881312 | Welcome to Rebel |
+| 6510925080656968729 | Uninstall Chromium | 1095419120871208990 | Uninstall Rebel |
 
 It would then perform the same branding substitutions on the `.xtb` files.
 
@@ -123,18 +123,19 @@ With these values, it would create new `.grd` and `.xtb` files with the followin
 
 **Branded `example.grd`**:
 ```xml
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- This file was created by //rebel/branding/create_branded_grd.py. -->
 <grit>
   <outputs>
-    <output filename="example_es.pak" type="data_package" lang="es" />
-    <output filename="example_fr.pak" type="data_package" lang="fr" />
+    <output filename="example-es.pak" type="data_package" lang="es" />
+    <output filename="example-fr.pak" type="data_package" lang="fr" />
   </outputs>
- 
+
   <translations>
-    <file path="/path/to/generated/resources/example_es.xtb" lang="es" />
-    <file path="/path/to/generated/resources/example_fr.xtb" lang="fr" />
+    <file path="resources/example-es.xtb" lang="es" />
+    <file path="resources/example-fr.xtb" lang="fr" />
   </translations>
- 
+
   <messages>
     <message name="IDS_WELCOME_HEADER">
       Welcome to Rebel
@@ -154,8 +155,8 @@ With these values, it would create new `.grd` and `.xtb` files with the followin
 <?xml version="1.0" ?>
 <!DOCTYPE translationbundle>
 <translationbundle lang="es">
-<translation id="5720002036540078686">Te damos la bienvenida a Rebel</translation>
-<translation id="689890193018272725">Desinstalar Rebel</translation>
+<translation id="2672336032113881312">Te damos la bienvenida a Rebel</translation>
+<translation id="1095419120871208990">Desinstalar Rebel</translation>
 <translation id="2485422356828889247">Desinstalar</translation>
 </translationbundle>
 ```
@@ -165,8 +166,8 @@ With these values, it would create new `.grd` and `.xtb` files with the followin
 <?xml version="1.0" ?>
 <!DOCTYPE translationbundle>
 <translationbundle lang="fr">
-<translation id="5720002036540078686">Bienvenue dans Rebel</translation>
-<translation id="689890193018272725">Désinstaller Rebel</translation>
+<translation id="2672336032113881312">Bienvenue dans Rebel</translation>
+<translation id="1095419120871208990">Désinstaller Rebel</translation>
 <translation id="2485422356828889247">Désinstaller</translation>
 </translationbundle>
 ```
