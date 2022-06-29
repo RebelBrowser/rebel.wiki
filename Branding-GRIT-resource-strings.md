@@ -1,0 +1,3 @@
+GRIT (Google Resource and Internationalization Tool) is Chromium's solution to define resources (strings, icons, etc.) to be displayed to the user with localization.
+
+Resource strings are stored in `.grd(p)` files throughout the codebase. Further, localizations of each resource string are stored in `.xtb` files (one file per locale per `.grd` file). These strings are the source of most locations that need to be branded when creating a fork of Chromium.
