@@ -17,7 +17,7 @@ The NTP is built around a set of JavaScript browser APIs embedded into Rebel und
 
 Desktop and Android platforms are both based on the Blink rendering engine, thus share mostly the same implementation. This implementation is quite analogous to Chromium's `SearchBoxExtension` and `InstantService` design.
 
-For background, it is recommended to read Chromium's [Multi-process Architecture](https://www.chromium.org/developers/design-documents/multi-process-architecture/) overview.
+For background, it is recommended to read Chromium's [Multi-process Architecture](https://www.chromium.org/developers/design-documents/multi-process-architecture/) and [Mojo IPC](https://chromium.googlesource.com/chromium/src/+/HEAD/mojo/README.md) overview.
 
 ### Renderer Process
 
