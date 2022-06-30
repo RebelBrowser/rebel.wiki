@@ -21,4 +21,4 @@ For background, it is recommended to read Chromium's [Multi-process Architecture
 
 ### Renderer Process
 
-In the renderer process, Rebel overrides Chromium's [`ChromeContentRendererClient`](../blob/-/chrome/renderer/chrome_content_renderer_client.h) with a [`RebelContentRendererClient`](../blob/-/rebel/chrome/renderer/rebel_content_renderer_client.h). This allows Rebel to monitor for newly created render frames, and create an instance of the [`RemoteNtp`](rebel/chrome/renderer/ntp/remote_ntp.h) class in the renderer.
+In the renderer process, Rebel overrides Chromium's [`ChromeContentRendererClient`](../blob/-/chrome/renderer/chrome_content_renderer_client.h) with a [`RebelContentRendererClient`](../blob/-/rebel/chrome/renderer/rebel_content_renderer_client.h). This allows Rebel to monitor for newly created render frames, and create an instance of the [`RemoteNtp`](../blob/-/rebel/chrome/renderer/ntp/remote_ntp.h) class in the renderer.
