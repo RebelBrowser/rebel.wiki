@@ -52,3 +52,9 @@ In the Android application, the main Activity is the [`ChromeActivity`](chrome/a
 ## iOS
 
 On iOS, the rendering engine is not Blink, as browsers are required to use WebKit. Thus the renderer process (and the `RemoteNtp` / `RemoteNtpExtension`) interfaces are not available, as those are tied to Blink.
+
+Instead, Rebel has overridden the [`NewTabPageCoordinator`](../blob/-/ios/chrome/browser/ui/ntp/new_tab_page_coordinator.h) interface to prevent the native page from loading, and instead load the [`RemoteNtpView`](../blob/-/rebel/ios/chrome/browser/ui/ntp/remote_ntp_view.h). The `RemoteNtpView` is a wrapper around a `WebView` to load the RemoteNTP URL.
+
+The `window.rebel` JavaScript API is injected by the [`RemoteNtpApiProvider`](../blob/-/rebel/ios/chrome/browser/ui/ntp/remote_ntp_api_provider.h). The API provider owns a concrete [`WKScriptMessageHandler`](https://developer.apple.com/documentation/webkit/wkscriptmessagehandler), which is the standard way of receiving JavaScript messages from a `WebView`. This concrete implementation is the [`RemoteNtpViewScriptMessageHandler`](../blob/-/rebel/ios/chrome/browser/ui/ntp/remote_ntp_view_script_message_handler.h).
+
+When the message handler receives a JavaScript message, the `RemoteNtpApiProvider` typically forwards the request to an [iOS-specific implementation of the `RemoteNtpService`](../blob/-/rebel/ios/chrome/browser/ntp/remote_ntp_service_ios.h).
