@@ -58,4 +58,5 @@ The `rebel_browser_name_path_component` argument is also used to brand some Chro
 
 Details on how Rebel has implemented brandability of Chromium is available on the following pages:
 * [Branding GRIT Resource Strings](Branding-GRIT-Resource-Strings)
+* [Branding the Chrome Schema](Branding-the-Chrome-Schema)
 * [New Tab Page](New-Tab-Page)
