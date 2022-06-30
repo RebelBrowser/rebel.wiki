@@ -37,4 +37,10 @@ Each `RemoteNtpRouter` has an associated [`RemoteNtpTabHelper`](../blob/-/rebel/
 
 The `RemoteNtpService` works much like Chromium's `InstantService`. There is one instance created per user profile. It collects and listens for changes to the user data required for the NTP, such as their most visited site list, theme settings, etc. When the tab helper requests this data, the `RemoteNtpService` collects the required information and responds with a Mojo-define structure storing that information.
 
-The repsponse is forwarded back up to the renderer process in the reverse order that the request was received. The `RemoteNtpTabHelper` gives the response to the `RemoteNtpRouter`, which invokes a Mojo IPC to send the response to the `RemoteNtp` in the renderer. That response is handed off to the `RemoteNtpExtension`, which translates the response to JavaScript for the NTP application to receive. 
+The response is forwarded back up to the renderer process in the reverse order that the request was received. The `RemoteNtpTabHelper` gives the response to the `RemoteNtpRouter`, which invokes a Mojo IPC to send the response to the `RemoteNtp` in the renderer. That response is handed off to the `RemoteNtpExtension`, which translates the response to JavaScript for the NTP application to receive.
+
+### Android Specifics
+
+On Android, not all requests may be fulfilled by the `RemoteNtpService`. For example, one API embedded by the `RemoteNtpExtension` is `window.rebel.loadInternalUrl()`. This allows the NTP to load chrome:// URLs, such as chrome://settings to navigate to the user's settings page. On desktop platforms, this simply navigates the URL itself to load the WebUI for the settings page. However, on Android, the settings page is a native page, and is not navigable via chrome://settings.
+
+To access these native pages requires a bridge from the browser-process C++ classes to the the Android Java classes. This is achieved via a [Java Native Interface (JNI)](https://developer.android.com/training/articles/perf-jni). For the NTP, this is called the `RemoteNtpBridge`, and has [C++](../blob/-/rebel/chrome/browser/android/ntp/remote_ntp_bridge.h) and [Java](../blob/-/rebel/chrome/android/java/src/org/chromium/chrome/browser/ntp/RemoteNtpBridge.java) definitions.
