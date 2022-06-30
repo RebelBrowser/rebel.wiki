@@ -1,0 +1,1 @@
+Native pages in Chromium are served under the `chrome://` schema.
