@@ -22,3 +22,5 @@ For background, it is recommended to read Chromium's [Multi-process Architecture
 ### Renderer Process
 
 In the renderer process, Rebel overrides Chromium's [`ChromeContentRendererClient`](../blob/-/chrome/renderer/chrome_content_renderer_client.h) with a [`RebelContentRendererClient`](../blob/-/rebel/chrome/renderer/rebel_content_renderer_client.h). This allows Rebel to monitor for newly created render frames, and create an instance of the [`RemoteNtp`](../blob/-/rebel/chrome/renderer/ntp/remote_ntp.h) class in the renderer.
+
+The `RemoteNtp` class is responsible for injecting the `window.rebel` JavaScript API into the render frame, which is does by way of the [`RemoteNtpExtension`](../blob/-/rebel/chrome/renderer/ntp/remote_ntp_extension.h) class. The `RemoteNtpExtension` handles creating the JavaScript objects, and receiving messages from the NTP application, using [Gin](https://chromium.googlesource.com/chromium/src/+/refs/heads/main/gin/README.md) (a developer wrapper around [V8](https://v8.dev/)).
