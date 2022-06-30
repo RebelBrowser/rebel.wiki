@@ -1,0 +1,3 @@
+Chromium's New Tab Page (NTP) is a native page compiled into the browser. On Desktop platforms, the NTP is a WebUI available under chrome://new-tab-page. On Android and iOS, the NTPs are native pages. Thus branding each NTP would require branding several different implementations of the NTP, and would require new browser releases to publish changes to the NTP.
+
+Rebel's approach is called the Remote New Tab Page (RemoteNTP). It is a remotely hosted application to serve as the single NTP for all platforms.
