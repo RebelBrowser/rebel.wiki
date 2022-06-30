@@ -7,3 +7,7 @@ Rebel's approach is called the Remote New Tab Page (RemoteNTP). It is a remotely
 Rebel's default NTP is implemented in the [RemoteNTP](https://github.com/RebelBrowser/remote_ntp) repository. It is a [React](https://reactjs.org/) application and is hosted in an Amazon S3 bucket. It provides the all of the features of Chromium's NTP: tiles, search, background photographs, and access to the browser theme settings. It also has additional features, such as notification support to display important notifications to the end user.
 
 The NTP is built around a set of JavaScript browser APIs embedded into Rebel under the `window.rebel` object. This is described in detail below, but for reference, these APIs are available via the [Browser API](https://github.com/RebelBrowser/browser_api) node package. This package exists to provide a developer-friendly wrapper around the `window.rebel` object, with backward- and forward-compatibility. [Documentation](https://rebelbrowser.github.io/browser_api/) of the API is available as well.
+
+<img width="550" alt="Screen Shot 2022-06-30 at 9 35 32 AM" src="https://user-images.githubusercontent.com/5600524/176691071-b83608a5-58ce-4beb-bfe7-5784f656a6e1.png">
+<img width="300" alt="Screen Shot 2022-06-30 at 9 37 33 AM" src="https://user-images.githubusercontent.com/5600524/176691929-ff76ecd1-1e2c-4c6b-b3f8-5dae21702960.png">
+
