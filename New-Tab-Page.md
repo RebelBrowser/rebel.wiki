@@ -47,4 +47,8 @@ To access these native pages requires a bridge from the browser-process C++ clas
 
 So when the NTP requests the settings page, instead of forwarding the request to the `RemoteNtpService`, the `RemoteNtpTabHelper` sends the request through the `RemoteNtpBridge`.
 
-In the Android application, the main Activity is the [`ChromeActivity`](chrome/android/java/src/org/chromium/chrome/browser/app/ChromeActivity.java). In Rebel, this is overridden with the [`RebelActivity`](rebel/chrome/android/java/src/org/chromium/chrome/browser/app/RebelActivity.java). The `RebelActivity` is responsible for creating the Java-side of the `RemoteNtpBridge`, and also implements the concrete method to render the settings page when the `RemoteNtpBridge` receives the request.
+In the Android application, the main Activity is the [`ChromeActivity`](chrome/android/java/src/org/chromium/chrome/browser/app/ChromeActivity.java). In Rebel, this is overridden with the [`RebelActivity`](rebel/chrome/android/java/src/org/chromium/chrome/browser/app/RebelActivity.java). The `RebelActivity` is responsible for creating the Java-side of the `RemoteNtpBridge`, and also implements the concrete method to load the settings Activity when the `RemoteNtpBridge` receives the request.
+
+## iOS
+
+On iOS, the rendering engine is not Blink, as browsers are required to use WebKit. Thus the renderer process (and the `RemoteNtp` / `RemoteNtpExtension`) interfaces are not available, as those are tied to Blink.
