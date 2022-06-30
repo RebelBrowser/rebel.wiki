@@ -46,11 +46,11 @@ The branding script performs the following operations on a provided upstream `.g
 
 1. Write the contents of the branded `.grd` file to disk. It will be written to a path under e.g. `//out/Default/gen/rebel`.
 
-1. For every `<part>` tag parsed above, perform the same parsing branding steps for each `<message>` tag in the `.grdp` file.
+1. For every `<part>` tag parsed above, perform the same parsing and branding steps for each `<message>` tag in the `.grdp` file.
     1. Append the computed pre- and post-branding translation IDs to the list created when parsing the `.grd` file.
     1. Write the branded `.grdp` to disk alongside the generated `.grd` file.
 
-1. For every `<file>` tag parsed above, perform the same branding on each `<translation>` tag in the `.xtb` file.
+1. For every `<file>` tag parsed above, perform the same parsing and branding steps for each `<translation>` tag in the `.xtb` file.
     1. The translation ID of the unbranded resource string is replaced with the translation ID of the branded resource string.
     1. Write the branded `.xtb` to disk alongside the generated `.grd` file.
 
