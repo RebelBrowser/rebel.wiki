@@ -12,3 +12,13 @@ The NTP is built around a set of JavaScript browser APIs embedded into Rebel und
     <img width="550" alt="Screen Shot 2022-06-30 at 9 35 32 AM" src="https://user-images.githubusercontent.com/5600524/176691071-b83608a5-58ce-4beb-bfe7-5784f656a6e1.png">
     <img width="300" alt="Screen Shot 2022-06-30 at 9 37 33 AM" src="https://user-images.githubusercontent.com/5600524/176692917-c24ef038-6724-4887-b0e3-85db7c7b7ec8.png">
 </div>
+
+## Desktop and Android
+
+Desktop and Android platforms are both based on the Blink rendering engine, thus share mostly the same implementation. This implementation is quite analogous to Chromium's `SearchBoxExtension` and `InstantService` design.
+
+For background, it is recommended to read Chromium's [Multi-process Architecture](https://www.chromium.org/developers/design-documents/multi-process-architecture/) overview.
+
+### Renderer Process
+
+In the renderer process, Rebel overrides Chromium's [`ChromeContentRendererClient`](../blob/-/chrome/renderer/chrome_content_renderer_client.h) with a [`RebelContentRendererClient`](../blob/-/rebel/chrome/renderer/rebel_content_renderer_client.h). This allows Rebel to monitor for newly created render frames, and create an instance of the [`RemoteNtp`](rebel/chrome/renderer/ntp/remote_ntp.h) class in the renderer.
