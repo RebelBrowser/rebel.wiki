@@ -52,4 +52,10 @@ The `rebel_browser_name_path_component` argument is also used to brand some Chro
 
 <sup>3</sup> This schema is created as an alias to the `chrome://` schema. That is, the `chrome://` schema will still work and can be used for navigation. However, URLs will always be displayed to the user with the value of this argument.
 
-<sup>4</sup> For details on how the NTP is created for all platforms, see the [`New Tab Page`](New-Tab-Page) page.
+<sup>4</sup> For details on how the NTP is created for all platforms, see the [New Tab Page](New-Tab-Page) page.
+
+## Features
+
+Details on how Rebel has implemented brandability of Chromium is available on the following pages:
+* [Branding GRIT resource strings](Branding-GRIT-resource-strings)
+* [New Tab Page](New-Tab-Page)
