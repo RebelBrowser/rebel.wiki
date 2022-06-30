@@ -41,7 +41,7 @@ Rebranding of the Rebel browser is performed through GN arguments, all of which 
 | `rebel_browser_company_path_component` | The path-component name of your company, used to create directories on disk<sup>2</sup>. |
 | `rebel_browser_schema` | The URL schema to use for internal pages<sup>3</sup>. |
 | `rebel_package` | The application package name, used for e.g. Android applications and macOS bundles. |
-| `rebel_new_tab_page_url` | The remote URL of your New Tab Page. |
+| `rebel_new_tab_page_url` | The remote URL of your New Tab Page<sup>4</sup>. |
 | `rebel_default_sites_url` | The remote URL containing the default set of New Tab Page tiles to display. |
 
 <sup>1</sup> These are analogous to the resources under [//chrome/app/theme/chromium](../tree/HEAD/chrome/app/theme/chromium). This path must contain a `BRANDING` file with browser / company details (it is a TODO to generate this file instead, see [#14](../issues/14)). It must contain the same image assets as the existing [//rebel/branding/rebel](../tree/HEAD/rebel/branding/rebel) directory (it is another TODO to generate these images, see [#15](../issues/15)).
@@ -51,3 +51,5 @@ The `rebel_browser_name_path_component` argument is also used to brand some Chro
 <sup>2</sup> For example, the user's profile path will be under this path. It is typically convenient for this value to contain no spaces.
 
 <sup>3</sup> This schema is created as an alias to the `chrome://` schema. That is, the `chrome://` schema will still work and can be used for navigation. However, URLs will always be displayed to the user with the value of this argument.
+
+<sup>4</sup> For details on how the NTP is created for all platforms, see the [`New Tab Page`](New-Tab-Page) page.
