@@ -28,3 +28,9 @@ The `RemoteNtp` class is the entry point for injecting the `window.rebel` JavaSc
 When the `RemoteNtpExtension` receives an API invocation from the NTP application, it will usually need to forward to message from the renderer process to the browser process, which stores the user's profile. For example, the renderer is unaware of the user's most visited site list or configured search engine; that information is available only in the browser process, thus the API request must be forwarded along.
 
 When this needs to happen, `RemoteNtpExtension` will call back into the `RemoteNtp` instance which created it. The `RemoteNtp` instance handles all IPC with the browser process via Mojo. The interfaces for this IPC are defined in the [`remote_ntp.mojom`](../blob/-/rebel/chrome/common/ntp/remote_ntp.mojom) file.
+
+### Browser Process
+
+In the browser process, Rebel overrides Chromium's [`ChromeContentBrowserClient`](../blob/-/chrome/browser/chrome_content_browser_client.h) with a [`RebelContentBrowserClient`](../blob/-/rebel/chrome/browser/rebel_content_browser_client.h). This class handles lazy registration of Mojo interfaces within the browser for the NTP. When the renderer process sends an IPC message to the browser process, this client will create an instance of a [`RemoteNtpRouter`](../blob/-/rebel/chrome/browser/ui/ntp/remote_ntp_router.h), which will receive the IPC message.
+
+Each `RemoteNtpRouter` has an associated [`RemoteNtpTabHelper`](../blob/-/rebel/chrome/browser/ui/ntp/remote_ntp_tab_helper.h) ([tab helpers](https://chromium.googlesource.com/chromium/src.git/+/HEAD/docs/tab_helpers.md) are an essential component in Chromium).
