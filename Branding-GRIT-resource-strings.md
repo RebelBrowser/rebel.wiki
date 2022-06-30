@@ -20,7 +20,7 @@ And the format of the localization of this string in an `.xtb` file is:
 <translation id="7337881442233988129">Chromium</translation>
 ```
 
-The important piece that matches translated strings to the resource string is the translation ID (`7337881442233988129` above). This is essentially a hash of the resource string and some of the attribute values in the `<message>` tag. This means is that any change to the resource string invalidates the localization, because the hash of the resource string will of course change as well. Therefore, when branding a resource string, it is important to also generate new localizations and translation IDs that match the new hash.
+The important piece that matches translated strings to the resource string is the translation ID (`7337881442233988129` above). This is essentially a hash of the resource string and some of the attribute values in the `<message>` tag. This means that any change to the resource string in the `.grd` file invalidates the localization, because the hash of the resource string will of course change as well. Therefore, when branding a resource string, it is important to also generate new localizations and translation IDs that match the new hash.
 
 ## Branding process
 
