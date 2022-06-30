@@ -8,6 +8,7 @@ Rebel's default NTP is implemented in the [RemoteNTP](https://github.com/RebelBr
 
 The NTP is built around a set of JavaScript browser APIs embedded into Rebel under the `window.rebel` object. This is described in detail below, but for reference, these APIs are available via the [Browser API](https://github.com/RebelBrowser/browser_api) node package. This package exists to provide a developer-friendly wrapper around the `window.rebel` object, with backward- and forward-compatibility. [Documentation](https://rebelbrowser.github.io/browser_api/) of the API is available as well.
 
-<img width="550" alt="Screen Shot 2022-06-30 at 9 35 32 AM" src="https://user-images.githubusercontent.com/5600524/176691071-b83608a5-58ce-4beb-bfe7-5784f656a6e1.png">
-<img width="300" alt="Screen Shot 2022-06-30 at 9 37 33 AM" src="https://user-images.githubusercontent.com/5600524/176692917-c24ef038-6724-4887-b0e3-85db7c7b7ec8.png">
-
+<div>
+    <img width="550" alt="Screen Shot 2022-06-30 at 9 35 32 AM" src="https://user-images.githubusercontent.com/5600524/176691071-b83608a5-58ce-4beb-bfe7-5784f656a6e1.png">
+    <img width="300" alt="Screen Shot 2022-06-30 at 9 37 33 AM" src="https://user-images.githubusercontent.com/5600524/176692917-c24ef038-6724-4887-b0e3-85db7c7b7ec8.png">
+</div>
