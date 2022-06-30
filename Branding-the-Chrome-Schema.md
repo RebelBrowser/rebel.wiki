@@ -1,1 +1,5 @@
-Native pages in Chromium are served under the `chrome://` schema.
+Native pages in Chromium are served under the `chrome://` schema. This is quite a user-facing feature, as the user will see it any time they visit e.g. the settings page, hover over a settings link, etc.
+
+Use of this schema within the Chromium code base is too extensive to be replaced outright. Not only are there many places where the exact schema is relied upon, but it is hard-coded all over the place. Instead, a Rebel-branded schema is created as an alias to the `chrome://` schema, controlled by the `rebel_browser_schema` build argument.
+
+To facilitate this, Rebel creates overrides the [`ChromeContentClient`](../blob/-/chrome/common/chrome_content_client.h) (on desktop and Android) and the [`ChromeWebClient`](../blob/-/ios/chrome/browser/web/chrome_web_client.h) (on iOS) with a [`RebelContentClient`](../blob/-/rebel/chrome/common/rebel_content_client.h) and [`RebelWebClient`](../blob/-/rebel/ios/chrome/browser/web/rebel_web_client.h), respectively. 
