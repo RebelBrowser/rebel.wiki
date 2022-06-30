@@ -1,3 +1,9 @@
 Chromium's New Tab Page (NTP) is a native page compiled into the browser. On Desktop platforms, the NTP is a WebUI available under chrome://new-tab-page. On Android and iOS, the NTPs are native pages. Thus branding each NTP would require branding several different implementations of the NTP, and would require new browser releases to publish changes to the NTP.
 
 Rebel's approach is called the Remote New Tab Page (RemoteNTP). It is a remotely hosted application to serve as the single NTP for all platforms.
+
+## RemoteNTP and API
+
+Rebel's default NTP is implemented in the [RemoteNTP](https://github.com/RebelBrowser/remote_ntp) repository. It is a [React](https://reactjs.org/) application and is hosted in an Amazon S3 bucket. It provides the all of the features of Chromium's NTP: tiles, search, background photographs, and access to the browser theme settings. It also has additional features, such as notification support to display important notifications to the end user.
+
+The NTP is built around a set of JavaScript browser APIs embedded into Rebel under the `window.rebel` object. This is described in detail below, but for reference, these APIs are available via the [Browser API](https://github.com/RebelBrowser/browser_api) node package. This package exists to provide a developer-friendly wrapper around the `window.rebel` object, with backward- and forward-compatibility. [Documentation](https://rebelbrowser.github.io/browser_api/) of the API is available as well.
