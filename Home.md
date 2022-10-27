@@ -21,12 +21,12 @@ git clone https://github.com/RebelBrowser/depot_tools
 fetch rebel
 ```
 
-The invocation to `fetch` will take some time to complete, as it also syncs third-party dependencies. Once complete, Rebel may be compiled similar to upstream Chromium with `autoninja`. A platform-agnostic `rebel` target has been added to build the `chrome` target and Rebel tests.
+The invocation to `fetch` will take some time to complete, as it also syncs third-party dependencies. Once complete, Rebel may be compiled similar to upstream Chromium with `autoninja`. A platform-agnostic `rebel_all` target has been added to build the `chrome` target and Rebel tests.
 
 ```bash
 cd src
 gn args out/Default # See your platform's build instructions in //docs for applicable build arguments.
-autoninja -C out/Default rebel
+autoninja -C out/Default rebel_all
 ```
 
 ## Branding
